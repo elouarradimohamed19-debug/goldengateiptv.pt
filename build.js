@@ -112,3 +112,40 @@ const urls = [...staticPages.map(path => ({ path })), { path: 'blog' }, ...posts
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(u => `  <url><loc>${BASE}/${u.path}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}</url>`).join('\n') + '\n</urlset>\n');
 console.log(`Built ${posts.length} articles, blog index, sitemap (${urls.length} URLs) -> public/`);
+
+// ---------- llms.txt (llmstxt.org): resumo Markdown do site para assistentes de IA ----------
+// Gerado a partir das mesmas páginas e artigos do sitemap, por isso acompanha cada publicação.
+{
+  const attr = (html, re) => { const m = re.exec(html); return m ? m[1].replace(/\s+/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').trim() : ''; };
+  const metaOf = f => {
+    const html = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    return { title: attr(html, /<title>([^<]*)<\/title>/), desc: attr(html, /<meta name="description" content="([^"]*)"/), noindex: /name="robots" content="[^"]*noindex/.test(html) };
+  };
+  const home = metaOf('index.html');
+  const homeHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const name = attr(homeHtml, /og:site_name" content="([^"]*)"/) || home.title;
+  const wa = attr(homeHtml, /wa\.me\/(\d+)/);
+  const waDisplay = wa ? '+' + wa.replace(/^(\d{3})(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3 $4') : '';
+  const pages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && f !== '404.html').sort()
+    .map(f => ({ f, url: `${BASE}/${f === 'index.html' ? '' : f.replace(/\.html$/, '')}`, ...metaOf(f) }));
+  const line = p => `- [${p.title}](${p.url})${p.desc ? ': ' + p.desc : ''}`;
+  const main = pages.filter(p => !p.noindex);
+  main.sort((a, b) => (a.f === 'index.html' ? -1 : b.f === 'index.html' ? 1 : 0));
+  const llms = `# ${name}
+
+> ${home.desc}
+
+${name} (${BASE.replace(/^https?:\/\//, '')}): serviço de IPTV para Portugal, em português.${waDisplay ? ` Pedidos e suporte pelo WhatsApp ${waDisplay}.` : ''}
+
+## Páginas principais
+
+${main.map(line).join('\n')}${posts.length ? `\n- [Blog](${BASE}/blog): guias práticos sobre IPTV em Portugal` : ''}
+${posts.length ? `\n## Artigos\n\n${posts.map(p => `- [${p.title}](${BASE}/${p.slug}): ${p.description}`).join('\n')}\n` : ''}
+## Optional
+
+${pages.filter(p => p.noindex).map(p => `- [${p.title}](${p.url})`).join('\n')}
+- [Sitemap](${BASE}/sitemap.xml)
+`;
+  fs.writeFileSync(path.join(OUT, 'llms.txt'), llms);
+  console.log(`llms.txt: ${main.length} pages, ${posts.length} articles`);
+}
