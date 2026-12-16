@@ -69,7 +69,7 @@ function markdown(md) {
 }
 
 function parsePost(file) {
-  const raw = fs.readFileSync(file, 'utf8');
+  const raw = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
   const m = /^---\n([\s\S]*?)\n---\n+([\s\S]*)$/.exec(raw);
   if (!m) throw new Error('Missing front matter: ' + file);
   const meta = {};
@@ -92,8 +92,14 @@ for (const f of fs.readdirSync(ROOT)) {
     if (f.endsWith('.html') && f !== '404.html') staticPages.push(f === 'index.html' ? '' : f.replace(/\.html$/, ''));
   }
 }
-const posts = fs.readdirSync(path.join(ROOT, 'content/posts')).filter(f => f.endsWith('.md'))
-  .map(f => parsePost(path.join(ROOT, 'content/posts', f))).sort((a, b) => b.date.localeCompare(a.date));
+// Artigos com "date" no futuro ficam agendados: não entram no site nem no sitemap até esse dia (UTC).
+// O workflow .github/workflows/publicar-agendados.yml volta a publicar o site no dia de cada artigo.
+const TODAY = new Date().toISOString().slice(0, 10);
+const allPosts = fs.readdirSync(path.join(ROOT, 'content/posts')).filter(f => f.endsWith('.md'))
+  .map(f => parsePost(path.join(ROOT, 'content/posts', f)));
+const posts = allPosts.filter(p => p.date <= TODAY).sort((a, b) => b.date.localeCompare(a.date));
+const scheduled = allPosts.filter(p => p.date > TODAY);
+if (scheduled.length) console.log(`Agendados (fora do site até à data): ${scheduled.map(p => `${p.slug} @ ${p.date}`).join(', ')}`);
 const articleTpl = fs.readFileSync(path.join(ROOT, 'templates/article.html'), 'utf8');
 for (const p of posts) {
   const html = fill(articleTpl, {

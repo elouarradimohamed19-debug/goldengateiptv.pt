@@ -1,0 +1,27 @@
+# Publica os artigos agendados: o build.js só inclui artigos com "date" <= hoje (UTC).
+# Todos os dias às 08:00 UTC, se algum artigo tiver a data de hoje, faz um commit vazio
+# para o Vercel voltar a publicar o site. Nos outros dias não faz nada.
+name: Publicar artigos agendados
+on:
+  schedule:
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Há artigos com a data de hoje?
+        id: check
+        run: |
+          TODAY=$(date -u +%F)
+          if grep -lE "^date: *\"$TODAY\"" content/posts/*.md; then echo "due=yes" >> "$GITHUB_OUTPUT"; else echo "due=no" >> "$GITHUB_OUTPUT"; fi
+      - name: Commit vazio para o Vercel publicar
+        if: steps.check.outputs.due == 'yes'
+        run: |
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+          git commit --allow-empty -m "Publicar artigos agendados de $(date -u +%F)"
+          git push
