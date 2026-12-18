@@ -46,7 +46,7 @@ Se usa um stick ou uma box, o cabo HDMI também conta. Para 4K a 60 imagens por 
 - Está ligado por cabo, ou por Wi-Fi de 5 GHz perto do router?
 - O canal que quer ver existe mesmo em 4K? Nem todos os canais transmitem nessa resolução.
 
-Para uma visão mais completa, com a resolução de cada tipo de conteúdo, veja os [requisitos para ver IPTV em 4K](https://www.iptv-pt.pt/blog/iptv-4k-portugal-o-que-precisas). Depois, confirme a [lista de canais](/canais) e escolha o seu plano.
+Para uma visão mais completa, com a resolução de cada tipo de conteúdo, veja os [requisitos para ver IPTV em 4K](https://iptv-pt.pt/blog/iptv-4k-portugal-o-que-precisas). Depois, confirme a [lista de canais](/canais) e escolha o seu plano.
 
 ## Perguntas frequentes
 

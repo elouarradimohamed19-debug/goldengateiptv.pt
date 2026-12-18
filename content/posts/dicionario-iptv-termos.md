@@ -21,7 +21,7 @@ Os termos estão agrupados por tema, pela ordem em que costumam aparecer: primei
 
 ## Termos da configuração
 
-- **Lista M3U:** um link que contém todos os canais e as respetivas direções. Saiba mais sobre [o que são e como funcionam as listas M3U](https://www.iptv-pt.pt/blog/listas-iptv-m3u-portugal).
+- **Lista M3U:** um link que contém todos os canais e as respetivas direções. Um exemplo prático é uma [lista IPTV Portugal atualizada](https://iptv-pt.pt/lista-iptv-portugal), entregue ao mesmo tempo em M3U e em Xtream Codes.
 - **Xtream Codes:** outra forma de entrar na app, com utilizador, palavra-passe e endereço do servidor. Costuma carregar canais, filmes e séries organizados.
 - **Player ou app IPTV:** o programa que mostra os canais, como o IPTV Smarters Pro, o TiviMate ou a Smart IPTV. Compare opções em [melhor aplicação IPTV para Smart TV](/melhor-aplicacao-iptv-para-smart-tv).
 - **Endereço MAC:** o identificador da sua televisão ou box. Algumas apps usam-no para associar a lista ao aparelho.

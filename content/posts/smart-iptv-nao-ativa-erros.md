@@ -50,7 +50,7 @@ A Smart IPTV deixou de estar disponível na loja de vários modelos recentes, so
 
 ## Como ativar corretamente desde o início
 
-Se vai começar do zero ou quer repetir o processo com calma, siga um [guia para ativar o Smart IPTV numa Samsung ou LG](https://www.iptv-pt.pt/blog/smart-iptv-siptv-ativar-samsung-lg), com cada ecrã explicado pela ordem certa. Depois de os canais aparecerem, consulte a nossa página de [configuração de IPTV](/iptv-setup) para afinar o guia de programação.
+Se vai começar do zero ou quer repetir o processo com calma, siga um [guia para ativar o Smart IPTV numa Samsung ou LG](https://iptv-pt.pt/blog/smart-iptv-siptv-ativar-samsung-lg), com cada ecrã explicado pela ordem certa. Depois de os canais aparecerem, consulte a nossa página de [configuração de IPTV](/iptv-setup) para afinar o guia de programação.
 
 ## Perguntas frequentes
 
